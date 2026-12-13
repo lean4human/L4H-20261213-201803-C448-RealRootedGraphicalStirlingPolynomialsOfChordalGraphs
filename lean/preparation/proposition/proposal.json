@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a simple graph with labelled vertex set $[n]=\\{1,\\ldots,n\\}$, where $n\\ge 1$.",
+      "id": "labelled-graph",
+      "lean_fragment": "  ∀ (n : ℕ) (G : SimpleGraph (Fin n)), 1 ≤ n → graphicalStirlingChordal G →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume that $G$ is chordal. Thus every simple cycle of length at least four has an edge joining two nonconsecutive vertices of that cycle.",
+      "id": "chordality",
+      "lean_fragment": "def graphicalStirlingChordal {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  ∀ (m : ℕ) (cycleVertices : Fin (m + 4) ↪ Fin n),\n    let successor (i : Fin (m + 4)) : Fin (m + 4) :=\n      ⟨(i.val + 1) % (m + 4), Nat.mod_lt _ (by omega)⟩\n    (∀ i, G.Adj (cycleVertices i) (cycleVertices (successor i))) →\n      ∃ i j, i ≠ j ∧ successor i ≠ j ∧ successor j ≠ i ∧\n        G.Adj (cycleVertices i) (cycleVertices j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $1\\le k\\le n$, let $s(G,k)$ count the permutations $p$ of $[n]$ with exactly $k$ cycles, including fixed points, such that $v$ is adjacent to $p(v)$ whenever $p(v)\\ne v$. An adjacent pair gives one two-cycle. For a longer cycle, cyclic rotations give the same order and opposite orientations count separately.",
+      "id": "supported-cycles",
+      "lean_fragment": "def graphicalStirlingSupported {n : ℕ} (G : SimpleGraph (Fin n))\n    (p : Equiv.Perm (Fin n)) : Prop :=\n  ∀ v, p v ≠ v → G.Adj v (p v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $1\\le k\\le n$, let $s(G,k)$ count the permutations $p$ of $[n]$ with exactly $k$ cycles, including fixed points, such that $v$ is adjacent to $p(v)$ whenever $p(v)\\ne v$. An adjacent pair gives one two-cycle. For a longer cycle, cyclic rotations give the same order and opposite orientations count separately.",
+      "id": "cycle-count",
+      "lean_fragment": "noncomputable def graphicalStirlingPermutations {n : ℕ} (G : SimpleGraph (Fin n))\n    (k : ℕ) : Finset (Equiv.Perm (Fin n)) :=\n  Finset.univ.filter fun p => graphicalStirlingSupported G p ∧ p.partition.parts.card = k\n\nnoncomputable def graphicalStirlingOrdinaryCount {n : ℕ} (G : SimpleGraph (Fin n))\n    (k : ℕ) : ℕ :=\n  (graphicalStirlingPermutations G k).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the first-kind graphical cycle polynomial\n$$\nC(G,x)=\\sum_{k=1}^{n}s(G,k)x^k\n$$",
+      "id": "cycle-polynomial",
+      "lean_fragment": "noncomputable def graphicalCyclePolynomial {n : ℕ} (G : SimpleGraph (Fin n)) :\n    Polynomial ℂ :=\n  (Finset.Icc 1 n).sum fun k =>\n    Polynomial.monomial k (graphicalStirlingOrdinaryCount G k : ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "have only real roots for every such graph $G$? Equivalently, for every $z\\in\\mathbb{C}$, does $C(G,z)=0$ imply $\\operatorname{Im}(z)=0$?",
+      "id": "real-roots",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)), 1 ≤ n → graphicalStirlingChordal G →\n    ∀ z : ℂ, (graphicalCyclePolynomial G).eval z = 0 → z.im = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-924b6870c1b888e314e7f47913e3da18b92f5b9f",
+  "reading": {
+    "en": {
+      "contribution": "The formal proposition encodes oriented cycle partitions by edge-supported permutations and expresses real-rootedness through the imaginary parts of complex roots.",
+      "credit": "Daniel Yaqubi and Madjid Mirzavaziri proposed the conjecture in the first version of their 2026 preprint on graphical Stirling numbers of the first kind.",
+      "motivation": "Real-rootedness of the first-kind graphical cycle polynomial would imply that its sequence of cycle counts is log-concave and unimodal for chordal graphs.",
+      "statement": "Does the first-kind graphical cycle polynomial\n$$\nC(G,x)=\\sum_{k=1}^{n}s(G,k)x^k\n$$\nhave only real roots for every such graph $G$? Equivalently, for every $z\\in\\mathbb{C}$, does $C(G,z)=0$ imply $\\operatorname{Im}(z)=0$?",
+      "title": "Real-Rootedness of First-Kind Graphical Stirling Polynomials for Chordal Graphs"
+    },
+    "zh": {
+      "contribution": "形式化命题用后继由图边支持的排列来表示有向循环分解，并用复根的虚部刻画实根性。",
+      "credit": "Daniel Yaqubi 与 Madjid Mirzavaziri 在二〇二六年关于第一类图斯特林数的预印本第一版中提出该猜想。",
+      "motivation": "若弦图的第一类图循环多项式只有实根，则按循环数排列的计数序列具有对数凹性和单峰性。",
+      "statement": "对每个这样的图 $G$，第一类图循环多项式\n$$\nC(G,x)=\\sum_{k=1}^{n}s(G,k)x^k\n$$\n的所有根是否都是实数？等价地，对每个 $z\\in\\mathbb{C}$，$C(G,z)=0$ 是否蕴含 $\\operatorname{Im}(z)=0$？",
+      "title": "弦图第一类图斯特林多项式的实根性"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-201803-C448-RealRootedGraphicalStirlingPolynomialsOfChordalGraphs",
+  "review_scope": {
+    "boundary_cases": "The one-vertex graph is covered, as are other chordal graphs with no eligible long cycle. Singleton cycles are allowed without loops, and two-cycles need one edge. The displayed sum is read for positive order. At zero order its empty sum would be the zero polynomial.",
+    "correspondence": {
+      "conclusion": "For each complex zero of the ordinary polynomial, its imaginary part vanishes. The frozen proposition asserts that implication uniformly over the stated graph domain.",
+      "correspondence": "Transport labels to the finite index type. The successor on each oriented block gives a supported permutation, and the orbits of such a permutation recover the blocks and their oriented orders. The correspondence preserves the number of blocks.",
+      "definitions": "Section Two gives labelled graphs, cycle partitions into specific oriented Hamiltonian cycles on blocks of size at least three, and the ordinary generating polynomial. Theorem Three point Six confirms that two-vertex blocks are edges.",
+      "hypotheses": "Use an arbitrary finite simple graph of positive order with the standard chordal property that every simple cycle of length at least four has a chord.",
+      "reviewer": "site-review-onNBzfM0AuE-BsQr77uv9Bse24f3cgXOFB7nM4h-HwI",
+      "scope": "The registered direction is the positive real-rootedness assertion. The next sentence discusses consequences for the coefficient sequence. The equality question for marked counts is the distinct Problem Six point Four.",
+      "source_statement": "The first sentence of Conjecture Six point Two on page twenty-four asks whether the ordinary first-kind graphical cycle polynomial of every chordal graph has only real roots."
+    },
+    "dependencies": "The source definitions are Section Two and Definition Two point One, with the conventions corroborated by the proofs of Theorems Three point Six and Three point Seven. The target imports Mathlib and uses its simple graphs, permutations, polynomials and complex numbers.",
+    "domains": "Graphs have finitely many labelled vertices and positive order. The finite vertex type also serves as the domain and codomain of the permutations. The roots are quantified over the complex numbers.",
+    "nonvacuity": "There are graphs satisfying the hypothesis at every positive order, for instance edgeless graphs. The identity permutation supplies the leading coefficient, and the absence of a constant term ensures that zero is a root.",
+    "preparer": "site-publication-924b6870c1b888e314e7f47913e3da18b92f5b9f",
+    "reviewer": "site-review-onNBzfM0AuE-BsQr77uv9Bse24f3cgXOFB7nM4h-HwI",
+    "source_sha256": "2ff35932d2ec1d1acb7f6430b33455fdcb2d92df50046b74d7e6d5080bc7d457",
+    "target_digest": "5f091679e5f06aa7e3fd00bb589cd9d2369017b02196c767e8c5db1128364b96"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel Yaqubi",
+      "Madjid Mirzavaziri"
+    ],
+    "locator": "Section 6, Conjecture 6.2, page 24. Section 2 and Definition 2.1 on page 2 specify the cycle partitions and their polynomial.",
+    "path": "README.md",
+    "prior_credit": "Daniel Yaqubi and Madjid Mirzavaziri formulated this conjecture in their 2026 preprint.",
+    "revision": "924b6870c1b888e314e7f47913e3da18b92f5b9f",
+    "sha256": "2ff35932d2ec1d1acb7f6430b33455fdcb2d92df50046b74d7e6d5080bc7d457"
+  },
+  "source_digest": "2ff35932d2ec1d1acb7f6430b33455fdcb2d92df50046b74d7e6d5080bc7d457",
+  "sources": {
+    "README.md": {
+      "sha256": "2ff35932d2ec1d1acb7f6430b33455fdcb2d92df50046b74d7e6d5080bc7d457"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Classical\n\ndef graphicalStirlingSupported {n : ℕ} (G : SimpleGraph (Fin n))\n    (p : Equiv.Perm (Fin n)) : Prop :=\n  ∀ v, p v ≠ v → G.Adj v (p v)\n\nnoncomputable def graphicalStirlingPermutations {n : ℕ} (G : SimpleGraph (Fin n))\n    (k : ℕ) : Finset (Equiv.Perm (Fin n)) :=\n  Finset.univ.filter fun p => graphicalStirlingSupported G p ∧ p.partition.parts.card = k\n\nnoncomputable def graphicalStirlingOrdinaryCount {n : ℕ} (G : SimpleGraph (Fin n))\n    (k : ℕ) : ℕ :=\n  (graphicalStirlingPermutations G k).card\n\nnoncomputable def graphicalCyclePolynomial {n : ℕ} (G : SimpleGraph (Fin n)) :\n    Polynomial ℂ :=\n  (Finset.Icc 1 n).sum fun k =>\n    Polynomial.monomial k (graphicalStirlingOrdinaryCount G k : ℂ)\n\ndef graphicalStirlingChordal {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  ∀ (m : ℕ) (cycleVertices : Fin (m + 4) ↪ Fin n),\n    let successor (i : Fin (m + 4)) : Fin (m + 4) :=\n      ⟨(i.val + 1) % (m + 4), Nat.mod_lt _ (by omega)⟩\n    (∀ i, G.Adj (cycleVertices i) (cycleVertices (successor i))) →\n      ∃ i j, i ≠ j ∧ successor i ≠ j ∧ successor j ≠ i ∧\n        G.Adj (cycleVertices i) (cycleVertices j)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)), 1 ≤ n → graphicalStirlingChordal G →\n    ∀ z : ℂ, (graphicalCyclePolynomial G).eval z = 0 → z.im = 0\n",
+    "state": "preparing",
+    "target_digest": "5f091679e5f06aa7e3fd00bb589cd9d2369017b02196c767e8c5db1128364b96"
+  },
+  "target_id": "proposition"
+}

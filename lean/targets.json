@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "5f091679e5f06aa7e3fd00bb589cd9d2369017b02196c767e8c5db1128364b96",
-      "source": {
-        "revision": "924b6870c1b888e314e7f47913e3da18b92f5b9f",
-        "path": "README.md",
-        "sha256": "2ff35932d2ec1d1acb7f6430b33455fdcb2d92df50046b74d7e6d5080bc7d457",
-        "authors": [
-          "Daniel Yaqubi",
-          "Madjid Mirzavaziri"
-        ],
-        "locator": "Section 6, Conjecture 6.2, page 24. Section 2 and Definition 2.1 on page 2 specify the cycle partitions and their polynomial.",
-        "prior_credit": "Daniel Yaqubi and Madjid Mirzavaziri formulated this conjecture in their 2026 preprint."
-      },
       "reading": {
         "en": {
           "statement": "Does the first-kind graphical cycle polynomial\n$$\nC(G,x)=\\sum_{k=1}^{n}s(G,k)x^k\n$$\nhave only real roots for every such graph $G$? Equivalently, for every $z\\in\\mathbb{C}$, does $C(G,z)=0$ imply $\\operatorname{Im}(z)=0$?",
@@ -36,7 +23,44 @@
           "title": "弦图第一类图斯特林多项式的实根性",
           "value": "若猜想成立，即可推出弦图的第一类图斯特林数序列具有对数凹性和单峰性。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The one-vertex graph is covered, as are other chordal graphs with no eligible long cycle. Singleton cycles are allowed without loops, and two-cycles need one edge. The displayed sum is read for positive order. At zero order its empty sum would be the zero polynomial.",
+        "correspondence": {
+          "conclusion": "For each complex zero of the ordinary polynomial, its imaginary part vanishes. The frozen proposition asserts that implication uniformly over the stated graph domain.",
+          "correspondence": "Transport labels to the finite index type. The successor on each oriented block gives a supported permutation, and the orbits of such a permutation recover the blocks and their oriented orders. The correspondence preserves the number of blocks.",
+          "definitions": "Section Two gives labelled graphs, cycle partitions into specific oriented Hamiltonian cycles on blocks of size at least three, and the ordinary generating polynomial. Theorem Three point Six confirms that two-vertex blocks are edges.",
+          "hypotheses": "Use an arbitrary finite simple graph of positive order with the standard chordal property that every simple cycle of length at least four has a chord.",
+          "reviewer": "site-review-onNBzfM0AuE-BsQr77uv9Bse24f3cgXOFB7nM4h-HwI",
+          "scope": "The registered direction is the positive real-rootedness assertion. The next sentence discusses consequences for the coefficient sequence. The equality question for marked counts is the distinct Problem Six point Four.",
+          "source_statement": "The first sentence of Conjecture Six point Two on page twenty-four asks whether the ordinary first-kind graphical cycle polynomial of every chordal graph has only real roots."
+        },
+        "dependencies": "The source definitions are Section Two and Definition Two point One, with the conventions corroborated by the proofs of Theorems Three point Six and Three point Seven. The target imports Mathlib and uses its simple graphs, permutations, polynomials and complex numbers.",
+        "domains": "Graphs have finitely many labelled vertices and positive order. The finite vertex type also serves as the domain and codomain of the permutations. The roots are quantified over the complex numbers.",
+        "evidence": {
+          "audit_sha256": "90d496c7dcb837dc00026b9ac08ef16602ee9265c865124ffdbefb909315f7e5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0de05c1d0354fbf2368e6c08a155fbd6babc72883aeb595154da767e9ce3d15b"
+        },
+        "nonvacuity": "There are graphs satisfying the hypothesis at every positive order, for instance edgeless graphs. The identity permutation supplies the leading coefficient, and the absence of a constant term ensures that zero is a root.",
+        "preparer": "site-publication-924b6870c1b888e314e7f47913e3da18b92f5b9f",
+        "reviewer": "site-review-onNBzfM0AuE-BsQr77uv9Bse24f3cgXOFB7nM4h-HwI",
+        "source_sha256": "2ff35932d2ec1d1acb7f6430b33455fdcb2d92df50046b74d7e6d5080bc7d457",
+        "target_digest": "5f091679e5f06aa7e3fd00bb589cd9d2369017b02196c767e8c5db1128364b96"
+      },
+      "source": {
+        "authors": [
+          "Daniel Yaqubi",
+          "Madjid Mirzavaziri"
+        ],
+        "locator": "Section 6, Conjecture 6.2, page 24. Section 2 and Definition 2.1 on page 2 specify the cycle partitions and their polynomial.",
+        "path": "README.md",
+        "prior_credit": "Daniel Yaqubi and Madjid Mirzavaziri formulated this conjecture in their 2026 preprint.",
+        "revision": "924b6870c1b888e314e7f47913e3da18b92f5b9f",
+        "sha256": "2ff35932d2ec1d1acb7f6430b33455fdcb2d92df50046b74d7e6d5080bc7d457"
+      },
+      "state": "ready",
+      "target_digest": "5f091679e5f06aa7e3fd00bb589cd9d2369017b02196c767e8c5db1128364b96"
     }
   }
 }
