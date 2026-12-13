@@ -9,5 +9,34 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-201803-C448-RealRootedGraphicalStirlingPolynomialsOfChordalGraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "5f091679e5f06aa7e3fd00bb589cd9d2369017b02196c767e8c5db1128364b96",
+      "source": {
+        "revision": "924b6870c1b888e314e7f47913e3da18b92f5b9f",
+        "path": "README.md",
+        "sha256": "2ff35932d2ec1d1acb7f6430b33455fdcb2d92df50046b74d7e6d5080bc7d457",
+        "authors": [
+          "Daniel Yaqubi",
+          "Madjid Mirzavaziri"
+        ],
+        "locator": "Section 6, Conjecture 6.2, page 24. Section 2 and Definition 2.1 on page 2 specify the cycle partitions and their polynomial.",
+        "prior_credit": "Daniel Yaqubi and Madjid Mirzavaziri formulated this conjecture in their 2026 preprint."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does the first-kind graphical cycle polynomial\n$$\nC(G,x)=\\sum_{k=1}^{n}s(G,k)x^k\n$$\nhave only real roots for every such graph $G$? Equivalently, for every $z\\in\\mathbb{C}$, does $C(G,z)=0$ imply $\\operatorname{Im}(z)=0$?",
+          "title": "Real-Rootedness of First-Kind Graphical Stirling Polynomials for Chordal Graphs",
+          "value": "A proof would imply log-concavity and unimodality of the first-kind graphical Stirling numbers of chordal graphs."
+        },
+        "zh": {
+          "statement": "对每个这样的图 $G$，第一类图循环多项式\n$$\nC(G,x)=\\sum_{k=1}^{n}s(G,k)x^k\n$$\n的所有根是否都是实数？等价地，对每个 $z\\in\\mathbb{C}$，$C(G,z)=0$ 是否蕴含 $\\operatorname{Im}(z)=0$？",
+          "title": "弦图第一类图斯特林多项式的实根性",
+          "value": "若猜想成立，即可推出弦图的第一类图斯特林数序列具有对数凹性和单峰性。"
+        }
+      }
+    }
+  }
 }
