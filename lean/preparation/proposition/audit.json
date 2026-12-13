@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The one-vertex graph is admitted. The positive-order convention excludes the zero-vertex graph, for which the displayed summation would be empty.",
+      "clause": "labelled-graph",
+      "conclusion": "The polynomial condition must hold for every graph in this domain, including disconnected chordal graphs and edgeless graphs of positive order.",
+      "definitions": "The one-based labels in the manuscript correspond to Fin n by subtracting one. Relabelling transports supported cycles and chords.",
+      "dependencies": "The first two binders and the positivity premise in the Lean target instantiate the graph labels and order from Section Two of the paper.",
+      "hypotheses": "The graph is finite, simple and undirected. The order is positive, and the remaining graph premise is chordality.",
+      "nonvacuity": "For each positive order an edgeless graph is chordal and the identity permutation contributes a coefficient.",
+      "quantifiers": "The target ranges over every natural graph order and every simple graph on that many labelled vertices, with positive order supplied as a premise.",
+      "scope_and_credit": "The domain comes from Yaqubi and Mirzavaziri’s simple labelled graphs and their positive-degree summation in Conjecture Six point Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Graphs with fewer than four vertices satisfy chordality because no eligible list embeds. An induced four-cycle fails it because neither diagonal is present.",
+      "clause": "chordality",
+      "conclusion": "The witness consists of two distinct indices, neither the successor of the other, whose vertices are joined by an edge of the graph.",
+      "definitions": "Adding four to the offset spans every eligible length. The successor is taken modulo the length, so it includes the closing step.",
+      "dependencies": "The definition uses finite cyclic indexing, injectivity and the adjacency relation of a simple graph. Distinct nonconsecutive endpoints suffice for a chord.",
+      "hypotheses": "The antecedent tests graph adjacency for every consecutive pair in the injective list. Thus the list presents a simple cycle.",
+      "nonvacuity": "Every complete graph satisfies the chord condition. A graph consisting of just a cycle of length four distinguishes the condition from a vacuous graph premise.",
+      "quantifiers": "The definition quantifies over all natural offsets and all injectively indexed vertex lists of the resulting length, then asks for an existential chord.",
+      "scope_and_credit": "This is the usual meaning of chordal in Yaqubi and Mirzavaziri’s conjecture and the meaning spelled out in both language versions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A fixed point gives one singleton. An edge gives one transposition. Rotations preserve the successor map, and reversal on an orbit of length at least three changes it.",
+      "clause": "supported-cycles",
+      "conclusion": "The support predicate accepts precisely the oriented cycle partitions of Section Two when their blocks are represented by their successor maps.",
+      "definitions": "The successor on an orbit provides a cyclic order, including its closing edge. Choosing one oriented order on each block conversely specifies the permutation.",
+      "dependencies": "The graph adjacency relation supplies the allowed edges. The proofs of Theorems Three point Six and Three point Seven confirm the edge and orientation conventions.",
+      "hypotheses": "Adjacency is required at each moved vertex. A fixed point needs no loop, and a transposition is supported exactly by an undirected graph edge.",
+      "nonvacuity": "The identity is supported for every graph. For a triangle the two orientations give two different supported permutations with one orbit.",
+      "quantifiers": "For each permutation of the vertex labels, the support condition applies to every vertex that the permutation moves.",
+      "scope_and_credit": "The count follows the authors’ definition and orientation convention. The wheel example contains inconsistent numerical entries and does not govern the definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The only permutation with as many cycles as vertices is the identity. For a nonempty graph, zero cycles cannot cover its vertices.",
+      "clause": "cycle-count",
+      "conclusion": "The resulting natural number is the ordinary first-kind graphical Stirling count, with each admissible successor map contributing once.",
+      "definitions": "Taking the cardinality of the multiset of parts in the permutation partition counts its cycles with multiplicity, including singleton parts.",
+      "dependencies": "The count uses the finite set of all permutations and the partition associated with each permutation in Mathlib.",
+      "hypotheses": "A permutation contributes if it passes the graph support predicate and its partition has exactly the requested number of parts.",
+      "nonvacuity": "The leading count is one for each positive graph order. Coefficients can vanish for other indices, for example when an edgeless graph permits only singletons.",
+      "quantifiers": "For each natural index used in the polynomial, the filter counts every supported permutation whose total number of cycles equals that index.",
+      "scope_and_credit": "This is the ordinary coefficient of Definition Two point One. The separate marked count used by Problem Six point Four imposes additional separation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sum has no constant term. It has one term for one vertex, and at every positive order the highest degree monomial has coefficient one.",
+      "clause": "cycle-polynomial",
+      "conclusion": "Summing the monomials gives exactly the ordinary first-kind generating polynomial in Definition Two point One and Conjecture Six point Two.",
+      "definitions": "Each monomial takes its degree from the index and its complex coefficient from the ordinary natural count at that index.",
+      "dependencies": "The polynomial construction uses the preceding ordinary count, the inclusive finite interval and the natural-number embedding in the complex coefficients.",
+      "hypotheses": "The graph has positive order in the target. Chordality is imposed when asserting real-rootedness, allowing the same polynomial definition for other simple graphs.",
+      "nonvacuity": "The identity permutation makes the leading coefficient equal to one. Accordingly the polynomial is nonzero, and zero is an actual root.",
+      "quantifiers": "For each fixed graph, the polynomial uses every integer index in the closed interval from one to the graph order.",
+      "scope_and_credit": "The authors’ displayed polynomial uses the same lower limit, upper limit and exponent. The frozen manuscript names its ordinary coefficient in words and with a short symbol.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The root zero is included. Multiple roots are permitted because the condition is on every root regardless of its multiplicity.",
+      "clause": "real-roots",
+      "conclusion": "The target concludes that the imaginary part of each such root is zero, which expresses the positive assertion of the first sentence of the conjecture.",
+      "definitions": "Evaluation at a complex number defines the candidate root condition. A complex number lies on the real axis precisely when its imaginary part vanishes.",
+      "dependencies": "The claim uses the graph domain, chordality and the ordinary cycle polynomial from the preceding clauses, plus complex evaluation and imaginary part.",
+      "hypotheses": "Within the graph domain, the implication assumes polynomial evaluation at the chosen complex number is zero.",
+      "nonvacuity": "Positive order ensures a nonzero polynomial with the root zero, so the implication applies to a realised case in every graph under consideration.",
+      "quantifiers": "After fixing an arbitrary positive-order chordal graph, the target quantifies over all complex numbers.",
+      "scope_and_credit": "Yaqubi and Mirzavaziri posed the real-rootedness assertion in Conjecture Six point Two. The coefficient properties in the next sentence motivate the conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0de05c1d0354fbf2368e6c08a155fbd6babc72883aeb595154da767e9ce3d15b",
+  "repository": "lean4human/L4H-20261213-201803-C448-RealRootedGraphicalStirlingPolynomialsOfChordalGraphs",
+  "reviewer_operation": "site-review-onNBzfM0AuE-BsQr77uv9Bse24f3cgXOFB7nM4h-HwI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first sentence of Conjecture Six point Two on page twenty-four and the definitions on page two are covered by the six anchored clauses. They account for the finite labelled graph and chordality, the supported and oriented cycle partitions, the ordinary count and polynomial, and the imaginary-part test for all complex roots. The following sentence gives consequences of real-rootedness, and the marked count equality on the same page is separately posed as Problem Six point Four.",
+  "source_digest": "2ff35932d2ec1d1acb7f6430b33455fdcb2d92df50046b74d7e6d5080bc7d457",
+  "target_id": "proposition"
+}
